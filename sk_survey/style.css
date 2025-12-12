@@ -1,0 +1,249 @@
+/* ------------------------------------------------------
+   GLOBAL PREMIUM TNI UI
+------------------------------------------------------ */
+body {
+    background: #1b2a1b;
+    color: #d6ffd6;
+    font-family: 'Inter', sans-serif;
+}
+
+h2, h3, h4, h5 {
+    color: #b6ffb6;
+}
+
+/* Box Card */
+.card {
+    background: #1f2e1f;
+    border: 1px solid #3b583b;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Labels */
+label {
+    color: #d6ffd6;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* ------------------------------------------------------
+   INPUT FIELD (sesuai permintaan Anda)
+------------------------------------------------------ */
+
+.input-box, .input-mini, .input-file {
+    background: #243424;
+    border: 1px solid #3b583b;
+    padding: 8px;
+    border-radius: 6px;
+    width: 100%;
+    color: #d6ffd6;
+    position: relative;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+}
+
+.input-mini {
+    width: 100px !important;
+}
+
+/* Select option */
+select.input-box option {
+    background: #243424;
+    color: #d6ffd6;
+}
+
+/* File upload text color */
+input[type="file"].input-file {
+    padding: 6px;
+}
+
+
+/* ------------------------------------------------------
+   MAP BOX — tetap di bawah input
+------------------------------------------------------ */
+.map-box {
+    width: 100%;
+    height: 240px;
+    border-radius: 8px;
+    border: 1px solid #3b583b;
+    position: relative;
+    z-index: 1 !important;
+    overflow: hidden;
+}
+
+/* Mini map for preview */
+.map-mini {
+    width: 100%;
+    height: 120px;
+    border-radius: 6px;
+    border: 1px solid #3b583b;
+    z-index: 1 !important;
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------
+   STATUS ICON CHECKLIST ✔️ / ❌
+------------------------------------------------------ */
+.status-icon {
+    font-size: 20px;
+    width: 24px;
+    height: 24px;
+    text-align: center;
+    display: inline-block;
+    margin-left: 6px;
+    font-weight: bold;
+}
+
+/* Green check */
+.status-success {
+    color: #4ade80 !important;
+}
+
+/* Red cross */
+.status-fail {
+    color: #ff6b6b !important;
+}
+
+/* ------------------------------------------------------
+   BUTTONS (Premium Military Green)
+------------------------------------------------------ */
+.btn-green {
+    background: #284028;
+    border: 1px solid #3b583b;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #d6ffd6;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-green:hover {
+    background: #355f35;
+    cursor: pointer;
+}
+
+/* Red button */
+.btn-red {
+    background: #4a1f1f;
+    border: 1px solid #7d3a3a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #ffd6d6;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-red:hover {
+    background: #6a2b2b;
+}
+
+/* ------------------------------------------------------
+   ERROR MESSAGE
+------------------------------------------------------ */
+.error-box {
+    background: #3b1f1f;
+    color: #ffd7d7;
+    border-left: 4px solid #ff6b6b;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------
+   MODAL POPUP (PREMIUM)
+------------------------------------------------------ */
+#surveyModalBackdrop {
+    animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;} 
+    to {opacity: 1;}
+}
+
+.modal-box {
+    background: #243424;
+    border: 1px solid #3b583b;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 700px;
+    width: 92%;
+    box-shadow: 0 0 30px rgba(0,0,0,0.55);
+    animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+/* Scrollbar */
+.modal-box::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-box::-webkit-scrollbar-thumb {
+    background: #3b583b;
+    border-radius: 4px;
+}
+
+/* ------------------------------------------------------
+   RESULT PAGE LIST
+------------------------------------------------------ */
+.result-good {
+    color: #a5ff8f;
+}
+
+.result-bad {
+    color: #ff8989;
+    font-weight: 600;
+}
+
+/* JSON Viewer Box */
+.json-box {
+    background: #1a291a;
+    border: 1px solid #334933;
+    padding: 16px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    color: #d6ffd6;
+}
+
+/* ------------------------------------------------------
+   ANIMATED BADGE REMARK
+------------------------------------------------------ */
+.remark-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.remark-green {
+    background: #234c23;
+    border: 1px solid #4ade80;
+    color: #caffca;
+}
+
+.remark-yellow {
+    background: #4a441f;
+    border: 1px solid #d1c57a;
+    color: #fff5b0;
+}
+
+.remark-red {
+    background: #4a1f1f;
+    border: 1px solid #ff7d7d;
+    color: #ffd6d6;
+}

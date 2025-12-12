@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Survey Kelayakan Lokasi</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tailwindcss/forms/dist/forms.min.css">
+
+    <!-- Leaflet Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#0f1b0f] text-white">
+<div class="max-w-6xl mx-auto p-6">
+
+    <h1 class="text-3xl font-bold mb-6 text-center text-[#a5ff8f] tracking-wide">
+        SURVEI KELAYAKAN LOKASI
+    </h1>
+
+    <form id="surveyForm" class="space-y-6" onsubmit="return false">
+
+        <!-- ==================== KOORDINAT ==================== -->
+        <div class="p-6 bg-[#1a2a1a] rounded-lg border border-[#3b583b] shadow-lg">
+            <h2 class="text-xl font-semibold mb-3">📍 Koordinat Lokasi</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                <!-- Input Koordinat -->
+                <div class="md:col-span-1 space-y-3">
+                    <label>Latitude</label>
+                    <input type="number" id="lat" step="0.000001" class="input-box">
+
+                    <label>Longitude</label>
+                    <input type="number" id="lng" step="0.000001" class="input-box">
+
+                    <p class="text-sm text-[#b3ffb3]">Klik pada peta untuk otomatis mengisi koordinat.</p>
+                </div>
+
+                <!-- Mini Map -->
+                <div class="md:col-span-1">
+                    <h3 class="font-medium mb-2">Preview Mini</h3>
+                    <div id="mapMini" class="map-box"></div>
+                </div>
+
+                <!-- Map Utama -->
+                <div class="md:col-span-1">
+                    <h3 class="font-medium mb-2">Map Utama</h3>
+                    <div id="mapMain" class="map-box"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== DIMENSI LAHAN ==================== -->
+        <div class="p-6 bg-[#1a2a1a] rounded-lg border border-[#3b583b] shadow-lg">
+            <h2 class="text-xl font-semibold mb-3">📐 Dimensi Lahan</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label>Panjang (m)</label>
+                    <input type="number" id="panjang" class="input-box">
+                </div>
+
+                <div>
+                    <label>Lebar (m)</label>
+                    <input type="number" id="lebar" class="input-box">
+                </div>
+            </div>
+
+            <p class="mt-3 text-lg font-semibold">Luas:
+                <span id="luasResult">0</span> m²
+                <span id="chk_luas" class="status-icon"></span>
+            </p>
+        </div>
+
+        <!-- ==================== TEKNIS ==================== -->
+        <div class="p-6 bg-[#1a2a1a] rounded-lg border border-[#3b583b] shadow-lg">
+            <h2 class="text-xl font-semibold mb-3">⚙️ Penilaian Teknis</h2>
+
+            <div class="space-y-3">
+
+                <div class="flex justify-between items-center gap-3">
+                    <label class="flex-1">Jarak SUTET (≥ 50m)</label>
+                    <input type="number" id="sutet" class="input-mini">
+                    <span id="chk_sutet" class="status-icon"></span>
+                </div>
+
+                <div class="flex justify-between items-center gap-3">
+                    <label class="flex-1">Jarak Sungai (≥ 30m)</label>
+                    <input type="number" id="sungai" class="input-mini">
+                    <span id="chk_sungai" class="status-icon"></span>
+                </div>
+
+                <div class="flex justify-between items-center gap-3">
+                    <label class="flex-1">Muka Lahan (≥ 30m)</label>
+                    <input type="number" id="muka" class="input-mini">
+                    <span id="chk_muka" class="status-icon"></span>
+                </div>
+
+                <!-- Tambahan -->
+                <div class="flex justify-between items-center gap-3">
+                    <label class="flex-1">Tipe Tanah (Cocok / Tidak)</label>
+                    <select id="tanah" class="input-box">
+                        <option value="">-- Pilih --</option>
+                        <option value="cocok">Cocok</option>
+                        <option value="tidak">Tidak Cocok</option>
+                    </select>
+                    <span id="chk_tanah" class="status-icon"></span>
+                </div>
+
+                <div class="flex justify-between items-center gap-3">
+                    <label class="flex-1">Akses Jalan (Baik / Buruk)</label>
+                    <select id="akses" class="input-box">
+                        <option value="">-- Pilih --</option>
+                        <option value="baik">Baik</option>
+                        <option value="buruk">Buruk</option>
+                    </select>
+                    <span id="chk_akses" class="status-icon"></span>
+                </div>
+
+                <div class="flex justify-between items-center gap-3">
+                    <label class="flex-1">Keramaian (Tinggi / Sedang / Rendah)</label>
+                    <select id="ramai" class="input-box">
+                        <option value="">-- Pilih --</option>
+                        <option value="rendah">Rendah (Ideal)</option>
+                        <option value="sedang">Sedang</option>
+                        <option value="tinggi">Tinggi (Tidak Ideal)</option>
+                    </select>
+                    <span id="chk_ramai" class="status-icon"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==================== ADMINSTRATIF ==================== -->
+        <div class="p-6 bg-[#1a2a1a] rounded-lg border border-[#3b583b] shadow-lg">
+            <h2 class="text-xl font-semibold mb-3">📄 Administratif</h2>
+
+            <label>Status Lahan (Upload Dokumen)</label>
+            <input type="file" id="statusLahan" class="input-file">
+
+            <h3 class="mt-4 font-semibold">Foto Batas Wilayah</h3>
+
+            <div class="grid grid-cols-2 gap-4">
+                <input type="file" id="fotoKiri" class="input-file">
+                <input type="file" id="fotoKanan" class="input-file">
+                <input type="file" id="fotoDepan" class="input-file">
+                <input type="file" id="fotoBelakang" class="input-file">
+            </div>
+        </div>
+
+        <!-- ==================== HASIL ==================== -->
+        <div class="p-6 bg-[#1a2a1a] rounded-lg border border-[#3b583b] shadow-lg">
+            <h2 class="text-xl font-semibold">📊 Hasil Penilaian</h2>
+
+            <p class="text-lg font-bold mt-2">Persentase:
+                <span id="percent">0%</span>
+            </p>
+
+            <p class="text-md font-semibold">Remark:
+                <span id="remark"></span>
+            </p>
+        </div>
+
+        <button type="button"
+                onclick="kirimData()"
+                class="w-full py-3 bg-[#2d5f2d] hover:bg-[#3f7c3f] text-white font-bold rounded-lg shadow">
+            Kirim Data ➜ JSON
+        </button>
+
+        <p id="errorMessage" class="text-red-400 font-bold mt-4 hidden">
+            ⚠ Harap perbaiki data yang belum valid.
+        </p>
+
+    </form>
+</div>
+<script>
+    function kirimData() {
+    const data = {
+        koordinat: {
+            lat: document.getElementById("lat").value,
+            lng: document.getElementById("lng").value
+        },
+        dimensi: {
+            panjang: document.getElementById("panjang").value,
+            lebar: document.getElementById("lebar").value,
+            luas: document.getElementById("luasResult").innerText
+        },
+        teknis: {
+            sutet: document.getElementById("sutet").value,
+            sungai: document.getElementById("sungai").value,
+            muka: document.getElementById("muka").value,
+            tanah: document.getElementById("tanah").value,
+            akses: document.getElementById("akses").value,
+            ramai: document.getElementById("ramai").value
+        },
+        administratif: {
+            dokumen: document.getElementById("statusLahan").value !== "",
+            fotoKiri: document.getElementById("fotoKiri").value !== "",
+            fotoKanan: document.getElementById("fotoKanan").value !== "",
+            fotoDepan: document.getElementById("fotoDepan").value !== "",
+            fotoBelakang: document.getElementById("fotoBelakang").value !== ""
+        },
+        percent: document.getElementById("percent").innerText,
+        remark: document.getElementById("remark").innerText
+    };
+
+    sessionStorage.setItem("surveyResult", JSON.stringify(data));
+    window.location.href = "result.html";
+}
+
+</script>
+<script src="script.js"></script>
+</body>>
+</html>
